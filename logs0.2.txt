@@ -1,0 +1,35 @@
+2026-04-28 11:02:14.123+0000 [id=1]    INFO    jenkins.InitReactorRunner$1#onAttained: Started initialization
+2026-04-28 11:02:16.456+0000 [id=22]   INFO    jenkins.model.Jenkins#<init>: Jenkins home directory: /var/lib/jenkins
+2026-04-28 11:02:18.789+0000 [id=25]   INFO    hudson.WebAppMain#contextInitialized: Jenkins is fully up and running
+
+2026-04-28 11:05:02.111+0000 [id=45]   INFO    hudson.model.FreeStyleProject#build: Scheduling build: demo-job
+2026-04-28 11:05:05.222+0000 [id=47]   INFO    hudson.model.Run#execute: Building in workspace /var/lib/jenkins/workspace/demo-job
+
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/demo-job
+[Pipeline] stage
+[Pipeline] { (Checkout Code)
+Cloning the remote Git repository
+ > git clone https://github.com/example/repo.git
+[Pipeline] }
+[Pipeline] stage
+[Pipeline] { (Build)
+Executing shell script
++ mvn clean install
+[INFO] BUILD SUCCESS
+[Pipeline] }
+[Pipeline] stage
+[Pipeline] { (Test)
+Running tests...
+Tests run: 10, Failures: 0, Errors: 0
+[Pipeline] }
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Deploying application to server...
+Deployment successful
+[Pipeline] }
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+
+2026-04-28 11:06:45.999+0000 [id=47]   INFO    hudson.model.Run#finish: Build #15 completed: SUCCESS
